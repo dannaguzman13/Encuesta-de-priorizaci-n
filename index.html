@@ -1,0 +1,485 @@
+<div id="capex-root" style="max-width:640px;margin:0 auto;font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:#111827;background:#FFFFFF;padding:28px 22px 60px;">
+<style>
+  #capex-root{--purple:#5723F5;--purple-dark:#3A17A3;--purple-darker:#1D0C52;--purple-tint:#EFEAFD;
+    --gray:#64748B;--gray-light:#CBD5E1;--green:#84CC16;--green-dark:#365314;--green-tint:#F2F8E4;
+    --amber:#F5BB44;--amber-tint:#FDF3DF;--red:#F52B2B;--red-tint:#FDE9E9;}
+  #capex-root h1,#capex-root h2{font-family:inherit;font-weight:700;margin:0;}
+  #capex-root .card{background:#FFFFFF;border:1px solid var(--gray-light);border-radius:10px;padding:20px 20px;margin-bottom:16px;}
+  #capex-root label{display:block;font-size:13.5px;font-weight:600;color:#111827;margin-bottom:6px;}
+  #capex-root .sub{font-size:12.5px;color:var(--gray);margin:-2px 0 8px;font-weight:400;}
+  #capex-root input[type=text],#capex-root textarea{
+    width:100%;box-sizing:border-box;border:1px solid var(--gray-light);border-radius:6px;padding:9px 11px;
+    font-size:14.5px;font-family:inherit;color:#111827;background:#FBFBFD;
+  }
+  #capex-root input:focus,#capex-root textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 3px var(--purple-tint);}
+  #capex-root textarea{min-height:70px;resize:vertical;}
+  #capex-root .err{color:var(--red);font-size:12px;margin-top:5px;display:none;}
+  #capex-root .invalid{border-color:var(--red) !important;}
+  #capex-root .q{margin-bottom:18px;}
+  #capex-root .eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--green-dark);font-weight:700;margin-bottom:6px;}
+  #capex-root .part-title{font-size:19px;margin-bottom:4px;color:#111827;}
+  #capex-root .part-desc{font-size:13.5px;color:var(--gray);margin-bottom:18px;}
+  #capex-root .step-tag{font-size:12px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;}
+  #capex-root .scale{display:flex;gap:8px;}
+  #capex-root .scale button{flex:1;border:1px solid var(--gray-light);background:#FBFBFD;border-radius:6px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 4px 8px;gap:6px;}
+  #capex-root .scale button .bar{width:100%;background:var(--gray-light);border-radius:3px;}
+  #capex-root .scale button.sel{border-color:var(--purple);background:var(--purple-tint);}
+  #capex-root .scale button.sel .bar{background:var(--purple);}
+  #capex-root .scale button .n{font-size:13px;font-weight:600;color:#111827;}
+  #capex-root button.btn{background:var(--purple);color:#FFFFFF;border:none;border-radius:8px;
+    padding:12px 18px;font-size:14.5px;font-weight:700;cursor:pointer;}
+  #capex-root button.btn:hover{background:var(--purple-dark);}
+  #capex-root button.btn:active{transform:scale(0.99);}
+  #capex-root button.btn-ghost{background:#FFFFFF;color:var(--gray);border:1px solid var(--gray-light);border-radius:8px;
+    padding:12px 18px;font-size:14.5px;font-weight:600;cursor:pointer;}
+  #capex-root button.btn-ghost:hover{background:#F8F9FB;}
+  #capex-root .nav-row{display:flex;gap:10px;margin-top:6px;}
+  #capex-root .nav-row .btn,#capex-root .nav-row .btn-ghost{flex:1;}
+  #capex-root .banner{border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:16px;}
+  #capex-root .banner.warn{background:var(--amber-tint);color:#7A5B12;border:1px solid #F0DCA8;}
+  #capex-root .banner.ok{background:var(--green-tint);color:var(--green-dark);border:1px solid #C9E6A0;}
+  #capex-root .brand-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;}
+  #capex-root .capex-info{background:var(--purple-tint);border:1px solid #DCD1FB;border-radius:10px;padding:14px 16px;margin-bottom:18px;}
+  #capex-root .capex-info .t{font-size:13.5px;font-weight:700;color:var(--purple-darker);margin-bottom:6px;}
+  #capex-root .capex-info ul{margin:6px 0 0;padding-left:18px;font-size:13px;color:#374151;line-height:1.6;}
+  #capex-root .idea-card{border:1px solid var(--gray-light);border-radius:8px;padding:14px 14px 6px;margin-bottom:14px;background:#FCFCFE;}
+  #capex-root .idea-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  #capex-root .idea-head .n{font-size:13.5px;font-weight:700;color:var(--purple-darker);}
+  #capex-root .link-btn{background:none;border:none;color:var(--purple);font-size:12.5px;font-weight:600;cursor:pointer;padding:0;text-decoration:underline;}
+  #capex-root .link-btn.muted{color:var(--gray);}
+  #capex-root .hidden{display:none !important;}
+  #capex-root .page{display:none;}
+  #capex-root .page.active{display:block;}
+  @media (max-width:420px){#capex-root{padding:20px 14px 50px;}}
+</style>
+
+<div class="brand-header">
+  <svg width="34" height="28" viewBox="0 0 60 48" aria-hidden="true">
+    <rect x="0" y="4" width="11" height="40" rx="3" fill="#5723F5"></rect>
+    <path d="M22 4 H34 A20 20 0 0 1 34 44 H22 Z" fill="#5723F5"></path>
+  </svg>
+  <span style="font-size:20px;font-weight:700;color:#111827;">Dapper</span>
+</div>
+
+<div id="banners"></div>
+
+<div class="page active" id="page-intro">
+  <div class="eyebrow">Priorización de inversión e iniciativas</div>
+  <h1 style="font-size:24px;margin-bottom:10px;">Encuesta de priorización</h1>
+  <p style="font-size:14px;line-height:1.6;color:#374151;margin-bottom:16px;">
+    Esta encuesta busca tu criterio sobre dónde debería enfocarse la inversión y las iniciativas en los próximos meses.
+    Tiene dos pasos independientes: producto actual y desarrollos futuros. Toma ~15-20 min. Responde desde tu área
+    y tu criterio, no hay respuesta correcta.
+  </p>
+
+  <div class="capex-info">
+    <div class="t">¿Qué tipo de iniciativas buscamos?</div>
+    <div style="font-size:13px;color:#374151;line-height:1.6;">
+      Esta encuesta busca identificar oportunidades de inversión e iniciativas que generen valor para la empresa
+      en el corto, mediano o largo plazo.
+    </div>
+    <ul>
+      <li>Puedes proponer iniciativas de cualquier tipo, incluyendo inversiones de capital (CAPEX) y gastos operativos (OPEX).</li>
+      <li>Únicamente no incluyas solicitudes relacionadas con contratación de personal (nuevas posiciones, ampliaciones de plantilla o nómina).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="q" style="margin-bottom:0;">
+      <label>Nombre de quien completa la encuesta <span style="color:var(--red);">*</span></label>
+      <input type="text" id="q_nombre" placeholder="Tu nombre completo">
+      <div class="err" id="err_nombre">Este campo es obligatorio.</div>
+    </div>
+  </div>
+
+  <button type="button" class="btn" style="width:100%;" id="toPaso1Btn">Comenzar</button>
+</div>
+
+<div class="page" id="page-paso1">
+  <div class="step-tag">Paso 1 de 2</div>
+  <div class="part-title">Inversión en producto actual</div>
+  <div class="part-desc">Próximos 3 meses. Escribe entre 1 y 3 ideas; cada una se evalúa por separado.</div>
+
+  <div class="idea-card" id="idea-card-1">
+    <div class="idea-head"><span class="n">Idea 1</span><span style="color:var(--red);font-size:12px;">obligatoria</span></div>
+    <div class="q">
+      <label>¿En qué área o frente invertirías? <span style="color:var(--red);">*</span></label>
+      <input type="text" id="idea1_area" placeholder="Ej. rendimiento de la app móvil">
+      <div class="err" id="err_idea1_area">Este campo es obligatorio.</div>
+    </div>
+    <div class="q">
+      <label>¿Cómo se vería esa inversión? (IA, infraestructura, herramientas, licencias, etc.) <span style="color:var(--red);">*</span></label>
+      <input type="text" id="idea1_forma" placeholder="Ej. licencia de herramienta X">
+      <div class="err" id="err_idea1_forma">Este campo es obligatorio.</div>
+    </div>
+    <div class="q">
+      <label>¿Por qué esa y no otra? <span style="color:var(--red);">*</span></label>
+      <textarea id="idea1_por_que" placeholder="Máx. 3-4 líneas"></textarea>
+      <div class="err" id="err_idea1_por_que">Este campo es obligatorio.</div>
+    </div>
+    <div class="q">
+      <label>¿Qué pasa si NO se invierte ahí en los próximos 3 meses? <span style="color:var(--red);">*</span></label>
+      <input type="text" id="idea1_consecuencia" placeholder="Consecuencia esperada">
+      <div class="err" id="err_idea1_consecuencia">Este campo es obligatorio.</div>
+    </div>
+    <div class="q">
+      <label>Urgencia de esta idea <span style="color:var(--red);">*</span></label>
+      <div class="sub">1 = puede esperar &nbsp;·&nbsp; 5 = crítico</div>
+      <div class="scale" data-scale="1">
+        <button type="button" data-v="1"><div class="bar" style="height:10px;"></div><span class="n">1</span></button>
+        <button type="button" data-v="2"><div class="bar" style="height:16px;"></div><span class="n">2</span></button>
+        <button type="button" data-v="3"><div class="bar" style="height:22px;"></div><span class="n">3</span></button>
+        <button type="button" data-v="4"><div class="bar" style="height:28px;"></div><span class="n">4</span></button>
+        <button type="button" data-v="5"><div class="bar" style="height:34px;"></div><span class="n">5</span></button>
+      </div>
+      <div class="err" id="err_idea1_urgencia">Selecciona un valor de urgencia.</div>
+    </div>
+  </div>
+
+  <div class="idea-card hidden" id="idea-card-2">
+    <div class="idea-head"><span class="n">Idea 2</span><button type="button" class="link-btn muted" data-remove="2">Quitar idea</button></div>
+    <div class="q">
+      <label>¿En qué área o frente invertirías?</label>
+      <input type="text" id="idea2_area" placeholder="Ej. soporte al cliente">
+      <div class="err" id="err_idea2_area">Este campo es obligatorio si agregas esta idea.</div>
+    </div>
+    <div class="q">
+      <label>¿Cómo se vería esa inversión?</label>
+      <input type="text" id="idea2_forma" placeholder="Ej. infraestructura cloud">
+      <div class="err" id="err_idea2_forma">Este campo es obligatorio si agregas esta idea.</div>
+    </div>
+    <div class="q">
+      <label>¿Por qué esa y no otra?</label>
+      <textarea id="idea2_por_que" placeholder="Máx. 3-4 líneas"></textarea>
+      <div class="err" id="err_idea2_por_que">Este campo es obligatorio si agregas esta idea.</div>
+    </div>
+    <div class="q">
+      <label>¿Qué pasa si NO se invierte ahí en los próximos 3 meses?</label>
+      <input type="text" id="idea2_consecuencia" placeholder="Consecuencia esperada">
+      <div class="err" id="err_idea2_consecuencia">Este campo es obligatorio si agregas esta idea.</div>
+    </div>
+    <div class="q">
+      <label>Urgencia de esta idea</label>
+      <div class="sub">1 = puede esperar &nbsp;·&nbsp; 5 = crítico</div>
+      <div class="scale" data-scale="2">
+        <button type="button" data-v="1"><div class="bar" style="height:10px;"></div><span class="n">1</span></button>
+        <button type="button" data-v="2"><div class="bar" style="height:16px;"></div><span class="n">2</span></button>
+        <button type="button" data-v="3"><div class="bar" style="height:22px;"></div><span class="n">3</span></button>
+        <button type="button" data-v="4"><div class="bar" style="height:28px;"></div><span class="n">4</span></button>
+        <button type="button" data-v="5"><div class="bar" style="height:34px;"></div><span class="n">5</span></button>
+      </div>
+      <div class="err" id="err_idea2_urgencia">Selecciona un valor de urgencia.</div>
+    </div>
+  </div>
+
+  <div class="idea-card hidden" id="idea-card-3">
+    <div class="idea-head"><span class="n">Idea 3</span><button type="button" class="link-btn muted" data-remove="3">Quitar idea</button></div>
+    <div class="q">
+      <label>¿En qué área o frente invertirías?</label>
+      <input type="text" id="idea3_area" placeholder="Ej. seguridad de datos">
+      <div class="err" id="err_idea3_area">Este campo es obligatorio si agregas esta idea.</div>
+    </div>
+    <div class="q">
+      <label>¿Cómo se vería esa inversión?</label>
+      <input type="text" id="idea3_forma" placeholder="Ej. herramienta de monitoreo">
+      <div class="err" id="err_idea3_forma">Este campo es obligatorio si agregas esta idea.</div>
+    </div>
+    <div class="q">
+      <label>¿Por qué esa y no otra?</label>
+      <textarea id="idea3_por_que" placeholder="Máx. 3-4 líneas"></textarea>
+      <div class="err" id="err_idea3_por_que">Este campo es obligatorio si agregas esta idea.</div>
+    </div>
+    <div class="q">
+      <label>¿Qué pasa si NO se invierte ahí en los próximos 3 meses?</label>
+      <input type="text" id="idea3_consecuencia" placeholder="Consecuencia esperada">
+      <div class="err" id="err_idea3_consecuencia">Este campo es obligatorio si agregas esta idea.</div>
+    </div>
+    <div class="q">
+      <label>Urgencia de esta idea</label>
+      <div class="sub">1 = puede esperar &nbsp;·&nbsp; 5 = crítico</div>
+      <div class="scale" data-scale="3">
+        <button type="button" data-v="1"><div class="bar" style="height:10px;"></div><span class="n">1</span></button>
+        <button type="button" data-v="2"><div class="bar" style="height:16px;"></div><span class="n">2</span></button>
+        <button type="button" data-v="3"><div class="bar" style="height:22px;"></div><span class="n">3</span></button>
+        <button type="button" data-v="4"><div class="bar" style="height:28px;"></div><span class="n">4</span></button>
+        <button type="button" data-v="5"><div class="bar" style="height:34px;"></div><span class="n">5</span></button>
+      </div>
+      <div class="err" id="err_idea3_urgencia">Selecciona un valor de urgencia.</div>
+    </div>
+  </div>
+
+  <button type="button" class="link-btn" id="addIdeaBtn" style="margin-bottom:16px;">+ Agregar otra idea (opcional, hasta 3 en total)</button>
+
+  <div class="nav-row">
+    <button type="button" class="btn-ghost" id="paso1BackBtn">Atrás</button>
+    <button type="button" class="btn" id="paso1NextBtn">Continuar</button>
+  </div>
+</div>
+
+<div class="page" id="page-paso2">
+  <div class="step-tag">Paso 2 de 2</div>
+  <div class="part-title">Inversión en desarrollos futuros</div>
+  <div class="part-desc">Iniciativas o desarrollos nuevos a priorizar.</div>
+
+  <div class="q">
+    <label>¿Qué desarrollo nuevo o iniciativa futura priorizarías? <span style="color:var(--red);">*</span></label>
+    <input type="text" id="q6" placeholder="Ej. nuevo módulo de analítica">
+    <div class="err" id="err_q6">Este campo es obligatorio.</div>
+  </div>
+
+  <div class="q">
+    <label>¿Cómo se vería esa inversión? (IA, infraestructura, herramientas, licencias, etc.) <span style="color:var(--red);">*</span></label>
+    <input type="text" id="q7" placeholder="Ej. infraestructura cloud">
+    <div class="err" id="err_q7">Este campo es obligatorio.</div>
+  </div>
+
+  <div class="q">
+    <label>¿Por qué esa sobre otras posibles? <span style="color:var(--red);">*</span></label>
+    <textarea id="q8" placeholder="Máx. 3-4 líneas"></textarea>
+    <div class="err" id="err_q8">Este campo es obligatorio.</div>
+  </div>
+
+  <div class="q">
+    <label>¿Qué evidencia o señal te hace confiar en que vale la pena invertir ahí? <span style="color:var(--red);">*</span></label>
+    <input type="text" id="q9" placeholder="Ej. feedback de clientes, dato de mercado">
+    <div class="err" id="err_q9">Este campo es obligatorio.</div>
+  </div>
+
+  <div class="nav-row">
+    <button type="button" class="btn-ghost" id="paso2BackBtn">Atrás</button>
+    <button type="button" class="btn" id="paso2NextBtn">Continuar</button>
+  </div>
+</div>
+
+<div class="page" id="page-cierre">
+  <div class="part-title" style="font-size:19px;">Cierre</div>
+  <div class="q" style="margin-top:14px;">
+    <label>Algo más que quieras agregar (opcional)</label>
+    <input type="text" id="q11" placeholder="Opcional">
+  </div>
+  <div class="nav-row">
+    <button type="button" class="btn-ghost" id="cierreBackBtn">Atrás</button>
+    <button type="button" class="btn" id="submitBtn">Enviar respuesta</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var root = document.getElementById('capex-root');
+  var hasStorage = typeof window.storage !== 'undefined' && window.storage;
+
+  var WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyQVEAs2Gsrg4ZYbn7L5j5rEqGcuOyGSipzdqVdD6LEHELVBM0FScW1P-FGklOGHPZv/exec";
+
+  var pages = ['page-intro','page-paso1','page-paso2','page-cierre'];
+  function showPage(id){
+    pages.forEach(function(p){
+      document.getElementById(p).classList.toggle('active', p === id);
+    });
+    root.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  function showBanner(type, text){
+    document.getElementById('banners').innerHTML = '<div class="banner ' + type + '">' + text + '</div>';
+  }
+  function clearBanner(){ document.getElementById('banners').innerHTML = ''; }
+
+  function markField(el, errEl, ok){
+    if (ok){ el.classList.remove('invalid'); if (errEl) errEl.style.display = 'none'; }
+    else { el.classList.add('invalid'); if (errEl) errEl.style.display = 'block'; }
+    return ok;
+  }
+
+  var urgencia = {1:null,2:null,3:null};
+  document.querySelectorAll('.scale').forEach(function(scaleEl){
+    var idx = scaleEl.getAttribute('data-scale');
+    scaleEl.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        scaleEl.querySelectorAll('button').forEach(function(b){ b.classList.remove('sel'); });
+        btn.classList.add('sel');
+        urgencia[idx] = btn.getAttribute('data-v');
+        var errEl = document.getElementById('err_idea' + idx + '_urgencia');
+        if (errEl) errEl.style.display = 'none';
+      });
+    });
+  });
+
+  var addIdeaBtn = document.getElementById('addIdeaBtn');
+  function ideaVisible(idx){ return !document.getElementById('idea-card-' + idx).classList.contains('hidden'); }
+  function updateAddBtn(){
+    if (ideaVisible(3)) { addIdeaBtn.classList.add('hidden'); }
+    else { addIdeaBtn.classList.remove('hidden'); }
+  }
+  addIdeaBtn.addEventListener('click', function(){
+    if (!ideaVisible(2)) { document.getElementById('idea-card-2').classList.remove('hidden'); }
+    else if (!ideaVisible(3)) { document.getElementById('idea-card-3').classList.remove('hidden'); }
+    updateAddBtn();
+  });
+  document.querySelectorAll('[data-remove]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = btn.getAttribute('data-remove');
+      ['area','forma','por_que','consecuencia'].forEach(function(f){
+        document.getElementById('idea' + idx + '_' + f).value = '';
+        document.getElementById('idea' + idx + '_' + f).classList.remove('invalid');
+      });
+      var scaleEl = document.querySelector('.scale[data-scale="' + idx + '"]');
+      scaleEl.querySelectorAll('button').forEach(function(b){ b.classList.remove('sel'); });
+      urgencia[idx] = null;
+      document.getElementById('idea-card-' + idx).classList.add('hidden');
+      updateAddBtn();
+    });
+  });
+
+  document.getElementById('toPaso1Btn').addEventListener('click', function(){
+    clearBanner();
+    var nombreEl = document.getElementById('q_nombre');
+    var ok = markField(nombreEl, document.getElementById('err_nombre'), !!nombreEl.value.trim());
+    if (!ok){ showBanner('warn', 'Ingresa tu nombre para continuar.'); return; }
+    showPage('page-paso1');
+  });
+
+  function validateIdea(idx, required){
+    var fields = ['area','forma','por_que','consecuencia'];
+    var ok = true;
+    fields.forEach(function(f){
+      var el = document.getElementById('idea' + idx + '_' + f);
+      var errEl = document.getElementById('err_idea' + idx + '_' + f);
+      var filled = !!el.value.trim();
+      if (required || filled || idx === '1'){
+        if (!markField(el, errEl, filled)) ok = false;
+      } else {
+        el.classList.remove('invalid'); if (errEl) errEl.style.display = 'none';
+      }
+    });
+    var errUrg = document.getElementById('err_idea' + idx + '_urgencia');
+    if (required || urgencia[idx]){
+      if (!urgencia[idx]){ errUrg.style.display = 'block'; ok = false; }
+      else { errUrg.style.display = 'none'; }
+    } else {
+      errUrg.style.display = 'none';
+    }
+    return ok;
+  }
+
+  document.getElementById('paso1BackBtn').addEventListener('click', function(){
+    clearBanner();
+    showPage('page-intro');
+  });
+
+  document.getElementById('paso1NextBtn').addEventListener('click', function(){
+    clearBanner();
+    var ok1 = validateIdea('1', true);
+    var ok2 = ideaVisible('2') ? validateIdea('2', true) : true;
+    var ok3 = ideaVisible('3') ? validateIdea('3', true) : true;
+    if (!ok1 || !ok2 || !ok3){
+      showBanner('warn', 'Falta completar campos obligatorios en las ideas marcadas en rojo.');
+      return;
+    }
+    showPage('page-paso2');
+  });
+
+  document.getElementById('paso2BackBtn').addEventListener('click', function(){
+    clearBanner();
+    showPage('page-paso1');
+  });
+
+  document.getElementById('paso2NextBtn').addEventListener('click', function(){
+    clearBanner();
+    var ok = true;
+    ['q6','q7','q8','q9'].forEach(function(id){
+      var el = document.getElementById(id);
+      var errEl = document.getElementById('err_' + id);
+      if (!markField(el, errEl, !!el.value.trim())) ok = false;
+    });
+    if (!ok){
+      showBanner('warn', 'Falta completar campos obligatorios. Revisa los mensajes marcados en rojo.');
+      return;
+    }
+    showPage('page-cierre');
+  });
+
+  document.getElementById('cierreBackBtn').addEventListener('click', function(){
+    clearBanner();
+    showPage('page-paso2');
+  });
+
+  function resetForm(){
+    document.getElementById('q_nombre').value = '';
+    document.getElementById('q_nombre').classList.remove('invalid');
+    ['1','2','3'].forEach(function(idx){
+      ['area','forma','por_que','consecuencia'].forEach(function(f){
+        var el = document.getElementById('idea' + idx + '_' + f);
+        el.value = '';
+        el.classList.remove('invalid');
+      });
+      document.querySelectorAll('.scale[data-scale="' + idx + '"] button').forEach(function(b){ b.classList.remove('sel'); });
+      urgencia[idx] = null;
+      if (idx !== '1') document.getElementById('idea-card-' + idx).classList.add('hidden');
+    });
+    updateAddBtn();
+    ['q6','q7','q8','q9','q11'].forEach(function(id){
+      var el = document.getElementById(id);
+      el.value = '';
+      el.classList.remove('invalid');
+    });
+  }
+
+  document.getElementById('submitBtn').addEventListener('click', function(){
+    var nombre = document.getElementById('q_nombre').value.trim();
+
+    function ideaField(idx, f){
+      var vis = idx === 1 ? true : ideaVisible(idx);
+      return vis ? document.getElementById('idea' + idx + '_' + f).value.trim() : '';
+    }
+    function ideaUrg(idx){
+      var vis = idx === 1 ? true : ideaVisible(idx);
+      return vis ? (urgencia[idx] || '') : '';
+    }
+
+    var payload = {
+      nombre: nombre,
+      idea1_area: ideaField(1,'area'),
+      idea1_forma: ideaField(1,'forma'),
+      idea1_por_que: ideaField(1,'por_que'),
+      idea1_consecuencia: ideaField(1,'consecuencia'),
+      idea1_urgencia: ideaUrg(1),
+      idea2_area: ideaField(2,'area'),
+      idea2_forma: ideaField(2,'forma'),
+      idea2_por_que: ideaField(2,'por_que'),
+      idea2_consecuencia: ideaField(2,'consecuencia'),
+      idea2_urgencia: ideaUrg(2),
+      idea3_area: ideaField(3,'area'),
+      idea3_forma: ideaField(3,'forma'),
+      idea3_por_que: ideaField(3,'por_que'),
+      idea3_consecuencia: ideaField(3,'consecuencia'),
+      idea3_urgencia: ideaUrg(3),
+      iniciativa_futura: document.getElementById('q6').value.trim(),
+      forma_futuro: document.getElementById('q7').value.trim(),
+      por_que_futuro: document.getElementById('q8').value.trim(),
+      evidencia_futuro: document.getElementById('q9').value.trim(),
+      comentarios: document.getElementById('q11').value.trim(),
+      timestamp_client: new Date().toISOString()
+    };
+
+    if (WEBAPP_URL){
+      fetch(WEBAPP_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {'Content-Type':'text/plain'},
+        body: JSON.stringify(payload)
+      }).catch(function(){});
+    }
+
+    var backupKey = 'respuesta:' + nombre.replace(/\s+/g,'_') + '-' + Date.now();
+    if (hasStorage){
+      window.storage.set(backupKey, JSON.stringify(payload), true).catch(function(){});
+    }
+
+    resetForm();
+    showPage('page-intro');
+    showBanner('ok', 'Gracias, ' + nombre + '. Tu respuesta fue enviada. Formulario listo para la siguiente persona.');
+  });
+})();
+</script>
